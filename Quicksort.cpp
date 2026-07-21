@@ -35,60 +35,17 @@ void input() //membuat prosedur input
     }
 }
 
-
-
-void q_sort(int low, int high) //membuat prosedur q_sort dengan 2 fungsi
-                               //parameter low,high bertipe data integer
+void swap(int x, int y) //membuat prosedur swap dengan parameter x,y
+                      //bertipe data integer
 {
-    int temp; //menisialisasi variabel temporary
-    int pivot, i, j; //menisialisasi variabel pivot, i, dan j
+    int temp = arr[x]; //mengisi variabel temporary dengan arr indeks x
 
-    if (low >= high) //jika low lebih besar dari high
-    {
-        return; //untuk mengembalikan nilai
-    }
-
-    pivot = arr[low]; //mengisi variabel pivot dengan array indeks ke
-                      //low
-    i = low + 1; //mengisi variabel i dengan low + 1
-    j = high; //mengisi variabel j dengan high
-
-    while (i <= j) //looping perulangan
-    {
-        //mencari element array yang lebih besar dari pivot
-        while ((arr[i] <= pivot) && (i <= high)) //looping selama
-                                                 //arr[i] <= pivot dan i <= high
-        {
-            i++; //increment variabel i
-            cmp_count++; //increment variabel cmp_count
-        }
-        cmp_count++; //increment variabel cmp_count
-
-        //mencari element array yang lebih kecil atau sama dengan pivot
-        while ((arr[j] > pivot) && (j >= low))
-        {
-            j--; //decrement variabel j
-            cmp_count++; //increment variabel cmp_count
-        }
-        cmp_count++; //increment variabel cmp_count
-
-        if (i < j) //apabila nilai indeks i < j
-        {
-            swap(i, j); //menukar elemen di indeks i dengan elemen di
-                       //indeks j
-        }
-    }
-
-    if (low < j) //jika nilai pada indeks low < j
-    {
-        swap(low, j); //menukar elemen pivot dengan elemen di indeks j
-    }
-
-    q_sort(low, j - 1); //memanggil rekursif prosedur q_sort
-                       //untuk mengurutkan sub array sebelah kiri
-    q_sort(j + 1, high); //memanggil rekursif prosedur q_sort
-                        //untuk mengurutkan sub array sebelah kanan
+    arr[x] = arr[y]; //mengisi arr indeks x dengan arr indeks y
+    arr[y] = temp; //mengisi arr indeks y dengan variabel temporary
+    mov_count++; //increment variabel mov_count
 }
+
+
 
 void output() //membuat prosedur output
 {
