@@ -1,13 +1,4 @@
-#include <iostream>
-using namespace std;
 
-int arr[20]; //Menisialisasi variabel arr bertipe data integer array
-int cmp_count = 0; //Menisialisasi variabel cmp_count bertipe data
-int mov_count = 0; //Menisialisasi variabel untuk jumlah pergeseran data
-int n; //Menisialisasi variabel n untuk panjang element array
-
-void input() //membuat prosedur input
-{
     while (true) //looping untuk meminta input panjang element array
     {
         cout << "Masukkan Panjang element array : ";
