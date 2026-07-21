@@ -45,25 +45,60 @@ void swap(int x, int y) //membuat prosedur swap dengan parameter x,y
     mov_count++; //increment variabel mov_count
 }
 
-
-
-void output() //membuat prosedur output
+void q_sort(int low, int high) //membuat prosedur q_sort dengan 2 fungsi
+                               //parameter low,high bertipe data integer
 {
-    cout << "\n----------------------------" << endl; //menampilkan garis
-    cout << "\nInputkan Isi element array" << endl;
-    cout << "\n----------------------------" << endl;
+    int temp; //menisialisasi variabel temporary
+    int pivot, i, j; //menisialisasi variabel pivot, i, dan j
 
-    for (int i = 0; i < n; i++) //looping untuk menampilkan elemen array
-                                //yang telah di urutkan
+    if (low >= high) //jika low lebih besar dari high
     {
-        cout << arr[i] << " ";
+        return; //untuk mengembalikan nilai
     }
 
-    cout << "\nJumlah perbandingan : " << cmp_count << endl; //fungsi
-         //menampilkan jumlah perbandingan didalam algoritma
-    cout << "\nJumlah pergerakan data : " << mov_count << endl; //fungsi
-         //menampilkan jumlah pergerakan data
+    pivot = arr[low]; //mengisi variabel pivot dengan array indeks ke
+                      //low
+    i = low + 1; //mengisi variabel i dengan low + 1
+    j = high; //mengisi variabel j dengan high
+
+    while (i <= j) //looping perulangan
+    {
+        //mencari element array yang lebih besar dari pivot
+        while ((arr[i] <= pivot) && (i <= high)) //looping selama
+                                                 //arr[i] <= pivot dan i <= high
+        {
+            i++; //increment variabel i
+            cmp_count++; //increment variabel cmp_count
+        }
+        cmp_count++; //increment variabel cmp_count
+
+        //mencari element array yang lebih kecil atau sama dengan pivot
+        while ((arr[j] > pivot) && (j >= low))
+        {
+            j--; //decrement variabel j
+            cmp_count++; //increment variabel cmp_count
+        }
+        cmp_count++; //increment variabel cmp_count
+
+        if (i < j) //apabila nilai indeks i < j
+        {
+            swap(i, j); //menukar elemen di indeks i dengan elemen di
+                       //indeks j
+        }
+    }
+
+    if (low < j) //jika nilai pada indeks low < j
+    {
+        swap(low, j); //menukar elemen pivot dengan elemen di indeks j
+    }
+
+    q_sort(low, j - 1); //memanggil rekursif prosedur q_sort
+                       //untuk mengurutkan sub array sebelah kiri
+    q_sort(j + 1, high); //memanggil rekursif prosedur q_sort
+                        //untuk mengurutkan sub array sebelah kanan
 }
+
+
 
 int main()
 {
