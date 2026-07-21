@@ -98,28 +98,21 @@ void q_sort(int low, int high) //membuat prosedur q_sort dengan 2 fungsi
                         //untuk mengurutkan sub array sebelah kanan
 }
 
-
-
-int main()
+void output() //membuat prosedur output
 {
-    char ch;
+    cout << "\n----------------------------" << endl; //menampilkan garis
+    cout << "\nInputkan Isi element array" << endl;
+    cout << "\n----------------------------" << endl;
 
-    do
+    for (int i = 0; i < n; i++) //looping untuk menampilkan elemen array
+                                //yang telah di urutkan
     {
-        input(); //memanggil prosedur input
-        q_sort(0, n - 1); //memanggil prosedur q_sort
-        output(); //memanggil prosedur output
-        cout << "\nIngin melanjutkan (y/t) : "; //konfirmasi untuk
-             //melanjutkan program/selesai
-        cin >> ch;
-        if (ch == 't' || ch == 'T') //jika masukan pengguna t atau T
-                                    //maka program berhenti
-        {
-            break;
-        }
-        system("pause");
-        system("cls");
-    } while (true);
+        cout << arr[i] << " ";
+    }
 
-    return 0;
+    cout << "\nJumlah perbandingan : " << cmp_count << endl; //fungsi
+         //menampilkan jumlah perbandingan didalam algoritma
+    cout << "\nJumlah pergerakan data : " << mov_count << endl; //fungsi
+         //menampilkan jumlah pergerakan data
 }
+
