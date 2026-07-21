@@ -6,7 +6,7 @@ int cmp_count = 0; //Menisialisasi variabel cmp_count bertipe data
 int mov_count = 0; //Menisialisasi variabel untuk jumlah pergeseran data
 int n; //Menisialisasi variabel n untuk panjang element array
 
-
+void input() //membuat prosedur input
 {
     while (true) //looping untuk meminta input panjang element array
     {
@@ -35,15 +35,7 @@ int n; //Menisialisasi variabel n untuk panjang element array
     }
 }
 
-void swap(int x, int y) //membuat prosedur swap dengan parameter x,y
-                      //bertipe data integer
-{
-    int temp = arr[x]; //mengisi variabel temporary dengan arr indeks x
 
-    arr[x] = arr[y]; //mengisi arr indeks x dengan arr indeks y
-    arr[y] = temp; //mengisi arr indeks y dengan variabel temporary
-    mov_count++; //increment variabel mov_count
-}
 
 void q_sort(int low, int high) //membuat prosedur q_sort dengan 2 fungsi
                                //parameter low,high bertipe data integer
